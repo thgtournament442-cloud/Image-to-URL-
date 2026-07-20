@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6926896203740967" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheHasnain Image to URL | Free Image Hosting</title>
+
+  <meta name="description" content="Convert your images to direct URL links instantly for free. TheHasnain Image to URL offers fast, secure image hosting.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2563eb;       
+      --primary-hover: #1d4ed8;
+      --secondary: #1e293b;     
+      --bg-color: #f8fafc;      
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      --footer-bg: #222222;
+      --footer-link: #e91e63;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--secondary); line-height: 1.7; overflow-x: hidden; }
+    a { text-decoration: none; transition: 0.3s; }
+    
+    header {
+      background: var(--white); position: sticky; top: 0; z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 15px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .logo { font-size: 20px; font-weight: 800; color: var(--secondary); cursor: pointer; display: flex; align-items: center; gap: 5px; }
+    .logo span { color: var(--primary); }
+
+    .nav-menu { display: flex; gap: 15px; align-items: center; }
+    .nav-menu a { color: #64748b; font-weight: 600; font-size: 14px; cursor: pointer; }
+    
+    .auth-btn { background: var(--primary); color: white !important; padding: 7px 15px; border-radius: 6px; font-size: 13px !important; }
+    .user-profile { display: none; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+    .user-profile img { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--primary); }
+
+    .main-wrapper { max-width: 850px; margin: 30px auto; padding: 0 20px; min-height: 70vh; }
+    .section-view { display: none; animation: fadeIn 0.4s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Tool UI */
+    .tool-card { background: var(--white); padding: 35px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; border: 1px solid #e2e8f0; margin-bottom: 30px; }
+    .upload-area { border: 3px dashed #cbd5e1; background: #f8fafc; border-radius: var(--radius); padding: 40px; cursor: pointer; transition: 0.3s; }
+    .upload-area:hover { border-color: var(--primary); background: #eff6ff; }
+    .btn { display: inline-block; padding: 12px 30px; border-radius: 50px; font-weight: 700; border: none; cursor: pointer; background: var(--primary); color: white; margin-top: 15px; transition: 0.3s; }
+    .btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+    /* Auth Card */
+    .auth-card { background: white; padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 400px; margin: 40px auto; text-align: center; }
+    .auth-card input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+    .google-btn { 
+      background: white; color: #444; border: 1px solid #ddd; width: 100%; padding: 10px; 
+      border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; margin-top: 15px;
+    }
+
+    .output-box { display: none; margin-top: 30px; background: #f1f5f9; padding: 20px; border-radius: var(--radius); text-align: left; }
+    .copy-wrapper { display: flex; gap: 8px; margin-bottom: 15px; }
+    .copy-wrapper input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+    .btn-copy { background: var(--secondary); color: white; border: none; padding: 0 15px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+
+    footer { background-color: var(--footer-bg); padding: 40px 20px; text-align: center; color: white; margin-top: 50px; }
+    .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 20px; }
+    .footer-nav a { color: var(--footer-link); font-size: 14px; cursor: pointer; }
+    .content-block { background: white; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="navigate('home')">TheHasnain<span>ImgURL</span></div>
+  <nav class="nav-menu">
+    <a onclick="navigate('home')">Home</a>
+    <!-- User Profile (Hidden by default) -->
+    <div id="userProfile" class="user-profile">
+      <img id="userPhoto" src="" alt="">
+      <span id="userName">User</span>
+      <a onclick="logout()" style="color: #ef4444; margin-left:10px">Logout</a>
+    </div>
+    <!-- Login Button (Shown if guest) -->
+    <a id="loginNavLink" onclick="navigate('login')" class="auth-btn">Login</a>
+  </nav>
+</header>
+
+<div class="main-wrapper">
+
+  <!-- HOME SECTION: Uploader always visible -->
+  <div id="home" class="section-view active">
+    <div class="tool-card">
+      <h1 style="font-size: 24px; margin-bottom: 10px;">TheHasnain Image to URL</h1>
+      <p style="color: #64748b; margin-bottom: 25px; font-size: 14px;">Upload your image to get a direct link instantly.</p>
+
+      <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <span style="font-size: 40px;">🖼️</span>
+        <h3 style="margin-top: 10px; font-size: 16px;">Choose an Image</h3>
+        <p style="font-size: 12px; color: #94a3b8;">PNG, JPG, GIF up to 32MB</p>
+        <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFileSelect()">
+      </div>
+
+      <div id="fileNameDisplay" style="margin-top: 15px; color: #10b981; font-weight: bold; display: none; font-size: 14px;"></div>
+      
+      <button id="convertBtn" class="btn" style="width: 100%; display: none;" onclick="uploadToApi()">
+        Convert to URL 🚀
+      </button>
+
+      <div id="loading" style="display: none; margin-top: 20px; font-weight: 600; color: var(--primary);">Uploading...</div>
+
+      <!-- Output Results -->
+      <div id="outputBox" class="output-box">
+        <label style="font-size: 12px; font-weight: 700; color: #64748b;">Direct Image Link</label>
+        <div class="copy-wrapper">
+          <input type="text" id="urlDirect" readonly>
+          <button class="btn-copy" onclick="copyText('urlDirect')">Copy</button>
+        </div>
+        <label style="font-size: 12px; font-weight: 700; color: #64748b;">HTML Code</label>
+        <div class="copy-wrapper">
+          <input type="text" id="urlHtml" readonly>
+          <button class="btn-copy" onclick="copyText('urlHtml')">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3>Free Hosting for Everyone</h3>
+      <p>Whether you are logged in or using as a guest, you can enjoy fast and secure image hosting. Logged-in users will eventually be able to track their uploads (coming soon).</p>
+    </div>
+  </div>
+
+  <!-- LOGIN SECTION -->
+  <div id="login" class="section-view">
+    <div class="auth-card">
+      <h2 id="authTitle" style="margin-bottom: 20px;">Login</h2>
+      <input type="email" id="authEmail" placeholder="Email Address">
+      <input type="password" id="authPassword" placeholder="Password">
+      <button class="btn" style="width: 100%;" onclick="handleEmailAuth()" id="authSubmitBtn">Login</button>
+      
+      <p style="margin: 15px 0; color: #888;">OR</p>
+      
+      <button class="google-btn" onclick="loginWithGoogle()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/button/google_signin_light_normal_web.png" width="18">
+        Continue with Google
+      </button>
+
+      <p style="margin-top: 20px; font-size: 14px; color: var(--primary); cursor: pointer;" onclick="toggleAuthMode()" id="switchAuthBtn">
+        Don't have an account? Sign Up
+      </p>
+    </div>
+  </div>
+
+  <!-- INFO SECTIONS -->
+  <div id="about" class="section-view"><div class="content-block"><h2>About Us</h2><p>Provided by The Hasnain Gamer. Free tools for the web community.</p></div></div>
+  <div id="contact" class="section-view"><div class="content-block" style="text-align:center;"><h2>Contact Us</h2><p>Email: thgtournament442@gmail.com</p></div></div>
+  <div id="privacy" class="section-view"><div class="content-block"><h2>Privacy Policy</h2><p>Your privacy is important. Images are hosted securely via ImgBB.</p></div></div>
+  <div id="terms" class="section-view"><div class="content-block"><h2>Terms & Conditions</h2><p>Please do not upload illegal or copyrighted content.</p></div></div>
+  <div id="disclaimer" class="section-view"><div class="content-block"><h2>Disclaimer</h2><p>We are not responsible for user-generated content.</p></div></div>
+
+</div>
+
+<footer>
+  <div class="footer-nav">
+    <a onclick="navigate('terms')">Terms</a>
+    <a onclick="navigate('privacy')">Privacy</a>
+    <a onclick="navigate('disclaimer')">Disclaimer</a>
+    <a onclick="navigate('contact')">Contact</a>
+    <a onclick="navigate('about')">About</a>
+  </div>
+  <div class="copyright">Copyright &copy; 2026 TheHasnain Image to URL Info</div>
+</footer>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { 
+    getAuth, 
+    signInWithEmailAndPassword, 
+    createUserWithEmailAndPassword, 
+    signInWithPopup, 
+    GoogleAuthProvider, 
+    onAuthStateChanged, 
+    signOut 
+  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA1PfmHwH290v8k8PKILmgcvB0qhu3eG40",
+    authDomain: "image-to-url-9edc4.firebaseapp.com",
+    databaseURL: "https://image-to-url-9edc4-default-rtdb.firebaseio.com",
+    projectId: "image-to-url-9edc4",
+    storageBucket: "image-to-url-9edc4.firebasestorage.app",
+    messagingSenderId: "513617392712",
+    appId: "1:513617392712:web:888baab35ecac69763947d",
+    measurementId: "G-9VD0JVGQ07"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  let isLoginMode = true;
+
+  // Header update logic
+  onAuthStateChanged(auth, (user) => {
+    const userProfile = document.getElementById('userProfile');
+    const loginNavLink = document.getElementById('loginNavLink');
+
+    if (user) {
+      userProfile.style.display = 'flex';
+      loginNavLink.style.display = 'none';
+      document.getElementById('userName').innerText = user.displayName || user.email.split('@')[0];
+      document.getElementById('userPhoto').src = user.photoURL || "https://ui-avatars.com/api/?name=" + user.email;
+    } else {
+      userProfile.style.display = 'none';
+      loginNavLink.style.display = 'block';
+    }
+  });
+
+  window.loginWithGoogle = function() {
+    signInWithPopup(auth, provider).then(() => navigate('home')).catch(err => alert(err.message));
+  }
+
+  window.handleEmailAuth = function() {
+    const email = document.getElementById('authEmail').value;
+    const pass = document.getElementById('authPassword').value;
+    if(!email || !pass) return alert("Fill all fields");
+
+    if (isLoginMode) {
+      signInWithEmailAndPassword(auth, email, pass).then(() => navigate('home')).catch(err => alert(err.message));
+    } else {
+      createUserWithEmailAndPassword(auth, email, pass).then(() => navigate('home')).catch(err => alert(err.message));
+    }
+  }
+
+  window.logout = function() { signOut(auth); }
+
+  window.toggleAuthMode = function() {
+    isLoginMode = !isLoginMode;
+    document.getElementById('authTitle').innerText = isLoginMode ? "Login" : "Sign Up";
+    document.getElementById('authSubmitBtn').innerText = isLoginMode ? "Login" : "Create Account";
+    document.getElementById('switchAuthBtn').innerText = isLoginMode ? "Don't have an account? Sign Up" : "Already have an account? Login";
+  }
+
+  window.navigate = function(id) {
+    document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+</script>
+
+<script>
+  // IMGBB API logic
+  const IMGBB_API_KEY = "bc31ee7afe47ab35d94894b09dd21549";
+
+  function handleFileSelect() {
+    const input = document.getElementById('fileInput');
+    const display = document.getElementById('fileNameDisplay');
+    const btn = document.getElementById('convertBtn');
+    if (input.files.length > 0) {
+      display.innerText = "Selected: " + input.files[0].name;
+      display.style.display = "block";
+      btn.style.display = "block";
+      document.getElementById('outputBox').style.display = 'none';
+    }
+  }
+
+  function uploadToApi() {
+    const file = document.getElementById('fileInput').files[0];
+    const loading = document.getElementById('loading');
+    const output = document.getElementById('outputBox');
+    if (!file) return;
+
+    loading.style.display = 'block';
+    document.getElementById('convertBtn').style.display = 'none';
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+      method: "POST",
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      loading.style.display = 'none';
+      if (data.success) {
+        output.style.display = 'block';
+        document.getElementById('urlDirect').value = data.data.url;
+        document.getElementById('urlHtml').value = `<img src="${data.data.url}" alt="image" />`;
+      } else {
+        alert("Error: " + data.error.message);
+        document.getElementById('convertBtn').style.display = 'block';
+      }
+    })
+    .catch(() => {
+      loading.style.display = 'none';
+      alert("Network error.");
+      document.getElementById('convertBtn').style.display = 'block';
+    });
+  }
+
+  function copyText(id) {
+    const el = document.getElementById(id);
+    el.select();
+    document.execCommand("copy");
+    alert("Link Copied!");
+  }
+</script>
+
+</body>
+</html>
